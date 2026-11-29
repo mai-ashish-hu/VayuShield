@@ -1,0 +1,170 @@
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/figtree/700.css";
+@import "@fontsource/figtree/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Figtree", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--vs-canvas);
+  --color-surface: var(--vs-surface);
+  --color-surface-subtle: var(--vs-surface-subtle);
+  --color-rail: var(--vs-rail);
+  --color-ink: var(--vs-ink);
+  --color-ink-muted: var(--vs-ink-muted);
+  --color-line: var(--vs-line);
+  --color-accent: var(--vs-accent);
+  --color-accent-ink: var(--vs-accent-ink);
+  --color-accent-soft: var(--vs-accent-soft);
+}
+
+:root {
+  --vs-canvas: #f4f7f5;
+  --vs-surface: #ffffff;
+  --vs-surface-subtle: #eef3ef;
+  --vs-rail: #e7eeea;
+  --vs-ink: #0f1b17;
+  --vs-ink-muted: #42544d;
+  --vs-line: #d4dfd9;
+  --vs-accent: #047857;
+  --vs-accent-ink: #ffffff;
+  --vs-accent-soft: #d1fae5;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --vs-canvas: #0b1210;
+  --vs-surface: #121c18;
+  --vs-surface-subtle: #182520;
+  --vs-rail: #101916;
+  --vs-ink: #ecf3ef;
+  --vs-ink-muted: #9eb3aa;
+  --vs-line: #24362f;
+  --vs-accent: #10b981;
+  --vs-accent-ink: #041d15;
+  --vs-accent-soft: #064e3b;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--vs-canvas);
+    color: var(--vs-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--vs-accent-soft);
+    color: var(--vs-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vs-accent);
+    outline-offset: 2px;
+    scroll-margin-top: 84px;
+    scroll-margin-bottom: 64px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--vs-accent);
+  color: var(--vs-accent-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.tabular-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+select.vs-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+select.vs-select::picker-icon {
+  display: none;
+}
+
+/* Custom crisp scrollbars respecting palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vs-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vs-line);
+  border-radius: 999px;
+}
+
+/* Motion discipline: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean RWA Printable Bulletin styling */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    border: 2px solid #0f1b17 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

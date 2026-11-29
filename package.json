@@ -1,0 +1,24 @@
+{
+  "name": "vayushield",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @vayushield/api --filter @vayushield/web dev",
+    "dev:api": "pnpm --filter @vayushield/api dev",
+    "dev:web": "pnpm --filter @vayushield/web dev",
+    "build": "pnpm --filter @vayushield/shared build && pnpm --filter @vayushield/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:api": "pnpm --filter @vayushield/api test",
+    "test:e2e": "playwright test",
+    "test": "pnpm test:unit && pnpm test:api"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
