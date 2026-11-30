@@ -114,7 +114,3 @@ pnpm build
 ```
 
 ---
-
-## License
-
-Built for hackathon & educational demonstration purposes.
