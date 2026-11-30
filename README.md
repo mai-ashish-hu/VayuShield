@@ -3,7 +3,6 @@
 **Urban Air Action & Winter Smog Assistant** — turning live hyper-local pollutant forecasts into deterministic personal exposure math, diurnal clean-window family routines, budget-tiered indoor air quality (IAQ) actions, and community Resident Welfare Association (RWA) pacts.
 
 - **Live Web App:** [https://vayushield.pages.dev/](https://vayushield.pages.dev/)
-- **API Edge Worker:** `https://vayushield-api.vayushield-api.workers.dev`
 
 ---
 
